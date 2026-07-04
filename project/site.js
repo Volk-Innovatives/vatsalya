@@ -45,8 +45,24 @@
   var toggle = (header || document).querySelector('.nav-toggle');
   var nav = (header || document).querySelector('.page-nav');
   if (toggle && nav) {
-    toggle.addEventListener('click', function () { nav.classList.toggle('open'); });
-    nav.addEventListener('click', function (e) { if (e.target.tagName === 'A') nav.classList.remove('open'); });
+    toggle.addEventListener('click', function () {
+      var isOpen = nav.classList.toggle('open');
+      // position: sticky is not a reliable containing block on iOS Safari,
+      // so pin the dropdown using fixed positioning from the header's real bottom.
+      if (isOpen && header) {
+        nav.style.top = header.getBoundingClientRect().bottom + 'px';
+      } else {
+        nav.style.top = '';
+      }
+      toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+    nav.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') {
+        nav.classList.remove('open');
+        nav.style.top = '';
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
   }
 
   // ---- Reveal on scroll (instant if already in view; failsafe never leaves hidden) ----

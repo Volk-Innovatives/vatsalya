@@ -48,7 +48,7 @@ html, body { margin: 0; padding: 0; }
 }
 .page-header--reveal.show { transform: translateY(0); }
 .page-header .brand img { height: clamp(38px, 4vw, 48px); width: auto; display: block; }
-.page-nav { display: flex; align-items: center; gap: clamp(18px, 3vw, 40px); }
+.page-nav { display: flex; align-items: center; gap: clamp(18px, 3vw, 40px); position: absolute; left: 50%; transform: translateX(-50%); }
 .page-nav a {
   position: relative; font-weight: 500; font-size: 15.5px; color: var(--vsg-ink);
   text-decoration: none; padding: 4px 0; transition: color 160ms var(--ease-soft);
@@ -382,7 +382,7 @@ a.ci-val:hover { color: var(--color-primary-600); }
 .site-footer { background: #1f3a26; color: rgba(255,255,255,0.78); padding: clamp(52px, 7vw, 80px) var(--pad) 28px; }
 .site-footer .wrap { max-width: var(--container); margin: 0 auto; }
 .footer-top { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: clamp(28px, 4vw, 56px); padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.12); }
-.site-footer .f-logo { height: 46px; margin-bottom: 16px; }
+.site-footer .f-logo { height: 100px; margin-bottom: 16px; }
 .site-footer .f-about { font-size: 14.5px; line-height: 1.7; max-width: 320px; }
 .site-footer .f-motto { color: var(--color-secondary-300); font-style: italic; margin-top: 12px; font-size: 14.5px; }
 .site-footer h4 { color: #fff; font-weight: 500; font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; margin: 0 0 16px; }
@@ -410,7 +410,7 @@ a.ci-val:hover { color: var(--color-primary-600); }
 }
 @media (max-width: 680px) {
   .page-nav { display: none; }
-  .page-nav.open { display: flex; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0;
+  .page-nav.open { display: flex; position: fixed; top: 60px; left: 0; right: 0; flex-direction: column; gap: 0; z-index: 49;
     background: rgba(250,243,225,0.98); backdrop-filter: blur(10px); padding: 8px var(--pad) 16px; border-bottom: 1px solid rgba(45,122,58,0.12); }
   .page-nav.open a { padding: 13px 0; border-bottom: 1px solid rgba(45,122,58,0.08); }
   .header-cta { display: none; }
@@ -541,7 +541,7 @@ a.ci-val:hover { color: var(--color-primary-600); }
 
 /* newsletter footer */
 .footer-news { display: grid; grid-template-columns: 1.5fr 0.85fr 0.85fr 0.9fr; gap: clamp(28px, 4vw, 48px); padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.12); }
-.footer-news .news-col .f-logo { height: 44px; margin-bottom: 14px; }
+.footer-news .news-col .f-logo { height: 100px; margin-bottom: 14px; }
 .footer-news h4.news-title { font-family: var(--font-sans); font-weight: 500; font-size: 21px; color: #fff; text-transform: none; letter-spacing: -0.01em; margin: 0 0 4px; }
 .footer-news .news-sub { color: var(--color-secondary-300); font-style: italic; font-size: 15px; margin: 0 0 18px; }
 .footer-tagline { font-size: clamp(22px, 2.4vw, 28px); font-style: italic; color: var(--color-secondary-300); margin: 4px 0 20px; line-height: 1.3; }
