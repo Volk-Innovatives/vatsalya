@@ -47,13 +47,7 @@
   if (toggle && nav) {
     toggle.addEventListener('click', function () {
       var isOpen = nav.classList.toggle('open');
-      // position: sticky is not a reliable containing block on iOS Safari,
-      // so pin the dropdown using fixed positioning from the header's real bottom.
-      if (isOpen && header) {
-        nav.style.top = header.getBoundingClientRect().bottom + 'px';
-      } else {
-        nav.style.top = '';
-      }
+      nav.style.top = '';
       toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     });
     nav.addEventListener('click', function (e) {
