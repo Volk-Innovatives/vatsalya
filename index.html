@@ -141,6 +141,12 @@
     color: var(--hero-sub); margin: clamp(16px, 2.6vh, 24px) auto 0; max-width: 540px;
     text-wrap: pretty; text-shadow: 0 1px 14px rgba(247, 236, 210, 0.7);
   }
+  .hero-ai-note {
+    position: absolute; left: clamp(16px, 3vw, 28px); bottom: clamp(128px, 20vh, 200px);
+    z-index: 8; margin: 0; padding: 0; background: none;
+    color: rgba(41, 64, 49, 0.42); font-size: 9.5px; font-weight: 400;
+    line-height: 1.3; letter-spacing: 0.05em; pointer-events: none;
+  }
 
   /* ===================== WAVES + LEAVES ===================== */
   .waves { position: absolute; left: 0; right: 0; bottom: -1px; z-index: 6; width: 100%;
@@ -198,8 +204,8 @@
 
       <div class="fadewrap" id="fadewrap">
         <!-- Hands: elder reaches from the left, younger from the right; fingertips meet at centre -->
-        <div class="hand elder"><img src="images/hand-elder-clean.png" alt="An elder's hand reaching out" /></div>
-        <div class="hand young"><img src="images/hand-young-clean.png" alt="A younger hand reaching back" /></div>
+        <div class="hand elder"><img src="images/hand-elder-clean.png" alt="Illustrative image of an elder's hand reaching out" /></div>
+        <div class="hand young"><img src="images/hand-young-clean.png" alt="Illustrative image of a younger hand reaching back" /></div>
 
         <!-- Warm glow at the point of contact -->
         <div class="glow"></div>
@@ -208,9 +214,9 @@
         <div class="hero-text">
           <h1 class="hero-title reveal r-2">Vatsalya Sewa Griha</h1>
           <p class="eyebrow reveal r-1" style="margin-top: 24px;">Where care meets joy</p>
-          
         </div>
       </div>
+      <p class="hero-ai-note">AI-generated illustration</p>
 
       <!-- Soft side fades so the sleeves dissolve into the page -->
       <div class="edge-fade"></div>
@@ -260,7 +266,10 @@
         </div>
       </div>
       <div class="note-photo r from-right">
-        <img src="images/note-photo.jpg" alt="A caregiver in a purple Vatsalya Sewa Griha uniform resting a hand on an elder woman's shoulder by a sunlit window" />
+        <figure class="ai-media">
+          <img src="images/note-photo.jpg" alt="Illustrative scene of a caregiver resting a hand on an elder woman's shoulder by a sunlit window" />
+          <figcaption class="ai-label ai-label--on">AI-generated illustration</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -306,7 +315,10 @@
     <section class="trust" data-screen-label="Why families trust us" data-divider="#1d3823" data-divider-accent="#2d7a3a" data-leaves>
       <div class="wrap">
         <div class="r from-left art">
-          <img src="images/clothing.png" data-parallax="40" alt="A caregiver in blue scrubs helping an elderly woman with her clothing" />
+          <figure class="ai-media">
+            <img src="images/clothing.png" data-parallax="40" alt="Illustrative scene of a caregiver helping an elderly woman with her clothing" />
+            <figcaption class="ai-label">AI-generated illustration</figcaption>
+          </figure>
         </div>
         <div class="r from-right d1">
           <h2 class="h-sec serif">Handing your parents' care<br />to someone else isn't easy.</h2>
@@ -321,7 +333,7 @@
     </section>
 
     <!-- OUR VALUES (dark, immersive) -->
-    <section class="values-big" data-screen-label="Our values" data-divider="var(--cream-1)" data-divider-accent="rgba(255,255,255,0.10)" data-leaves data-leaves-dark>
+    <section class="values-big" data-screen-label="Our values" data-divider="var(--color-primary-600)" data-divider-accent="rgba(255,255,255,0.10)" data-leaves data-leaves-dark>
       <svg class="leaf-water" width="320" height="320" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.8" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></svg>
       <div class="wrap">
         <p class="intro r d1">These four ideas reflect how we truly care and work.</p>
@@ -335,8 +347,8 @@
       </div>
     </section>
 
-    <!-- IN FAMILIES' WORDS -->
-    <section class="voices" data-screen-label="In families' words" data-divider="var(--color-primary-600)" data-divider-accent="#1f5a29" data-leaves>
+    <!-- IN FAMILIES' WORDS — hidden until we have real testimonials -->
+    <section class="voices" hidden data-screen-label="In families' words" data-divider="var(--color-primary-600)" data-divider-accent="#1f5a29" data-leaves>
       <div class="wrap">
         <div class="head r">
           <h2>What families<br />actually tell us</h2>
@@ -407,6 +419,7 @@
         </div>
         <div class="footer-bottom">
           <span>© <span id="year">2026</span> Vatsalya Sewa Griha. All rights reserved.</span>
+          <p class="footer-ai">All images on this site are AI-generated illustrations, except the photo of our home. They do not depict real members, staff, or moments at our centre.</p>
         </div>
       </div>
     </footer>

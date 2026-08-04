@@ -390,7 +390,60 @@ a.ci-val:hover { color: var(--color-primary-600); }
 .site-footer ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
 .site-footer a { color: rgba(255,255,255,0.78); text-decoration: none; font-size: 14.5px; transition: color 160ms var(--ease-soft); }
 .site-footer a:hover { color: var(--color-secondary-300); }
-.footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 22px; font-size: 13px; color: rgba(255,255,255,0.55); }
+.footer-bottom { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding-top: 22px; font-size: 13px; color: rgba(255,255,255,0.55); }
+.footer-ai { margin: 0; max-width: 56ch; font-size: 10px; font-weight: 400; line-height: 1.45; letter-spacing: 0.03em; color: rgba(255,255,255,0.34); }
+
+/* ---------- AI image disclosure ---------- */
+.ai-media { position: relative; margin: 0; display: block; }
+.ai-media > img { display: block; width: 100%; }
+.ai-label {
+  margin: 6px 0 0;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+  color: rgba(70, 85, 63, 0.62);
+}
+.ai-label--on {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 6;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border-radius: 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}
+.note-photo .ai-media { position: absolute; inset: 0; }
+.note-photo .ai-media > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% center; }
+.note-photo .ai-label--on { left: auto; right: 14px; bottom: 18px; }
+/* Sit above the injected wave crest so the caption stays visible */
+.banner--photo .ai-label--on {
+  z-index: 6;
+  left: var(--pad, 24px);
+  bottom: clamp(88px, 11vw, 140px);
+}
+.banner--photo .ai-label--banner {
+  position: static;
+  margin: 0 0 12px;
+  padding: 0;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+.talk-photo .ai-media > img { width: 100%; height: 100%; min-height: 280px; max-height: 440px; object-fit: cover;
+  display: block; border-radius: clamp(18px, 2vw, 28px); box-shadow: 0 18px 40px rgba(40,60,35,0.16); }
+.trust .art .ai-media > img { display: block; width: 100%; border-radius: 28px 96px 28px 28px; box-shadow: 0 14px 30px rgba(40,60,35,0.13); border: 1px solid #ece3d0; }
+.split .media .ai-media .art-frame { width: 100%; }
 
 /* ---------- reveal on scroll ---------- */
 .r { opacity: 0; transform: translateY(22px); }
