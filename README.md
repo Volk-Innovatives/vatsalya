@@ -1,22 +1,48 @@
-# CODING AGENTS: READ THIS FIRST
+# Vatsalya Sewa Griha
 
-This is a **handoff bundle** from Claude Design (claude.ai/design).
+Static website for [Vatsalya Sewa Griha](https://vatsalyasewagriha.com) — an elder care home in Kumaripati, Lalitpur, Nepal.
 
-A user mocked up designs in HTML/CSS/JS using an AI design tool, then exported this bundle so a coding agent can implement the designs for real.
+**Where care meets joy.**
 
-## What you should do — IMPORTANT
+## Pages
 
-**Read `vatsalya-website/project/contact.html` in full.** The user had this file open when they triggered the handoff, so it's almost certainly the primary design they want built. Read it top to bottom — don't skim. Then **follow its imports**: open every file it pulls in (shared components, CSS, scripts) so you understand how the pieces fit together before you start implementing.
+| Path | Page |
+|------|------|
+| `/` | Home |
+| `/about` | About us |
+| `/contact` | Contact us |
 
-**If anything is ambiguous, ask the user to confirm before you start implementing.** It's much cheaper to clarify scope up front than to build the wrong thing.
+## Local preview
 
-## About the design files
+From this folder:
 
-The design medium is **HTML/CSS/JS** — these are prototypes, not production code. Your job is to **recreate them pixel-perfectly** in whatever technology makes sense for the target codebase (React, Vue, native, whatever fits). Match the visual output; don't copy the prototype's internal structure unless it happens to fit.
+```bash
+python3 -m http.server 4173
+```
 
-**Don't render these files in a browser or take screenshots unless the user asks you to.** Everything you need — dimensions, colors, layout rules — is spelled out in the source. Read the HTML and CSS directly; a screenshot won't tell you anything they don't.
+Open [http://localhost:4173](http://localhost:4173).
 
-## Bundle contents
+## Deploy on Vercel
 
-- `vatsalya-website/README.md` — this file
-- `vatsalya-website/project/` — the `Vatsalya website` project files (HTML prototypes, assets, components)
+1. Push this repo to GitHub.
+2. Import the project in [Vercel](https://vercel.com/new).
+3. Framework Preset: **Other** (static). Leave build command empty.
+4. Deploy. Point `vatsalyasewagriha.com` to the project when ready.
+
+`vercel.json` enables clean URLs (`/about` instead of `/about.html`).
+
+## Project layout
+
+```
+index.html / about.html / contact.html   # pages
+site.css / site.js                       # shared styles & behavior
+assets/                                  # logos + contact couple animation
+images/                                  # page photography
+_ds/vatsalya-sewa-griha-design-system/   # design tokens & base styles
+docs/                                    # brief + brand notes (not deployed content)
+```
+
+## Docs
+
+- [Project context](docs/context.md) — audience, positioning, content goals
+- [Design system notes](docs/design-system.md) — voice, color, type
